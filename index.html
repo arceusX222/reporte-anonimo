@@ -152,10 +152,17 @@
   <section>
     <h2>5 · Enviar</h2>
 
+    <a class="btn verde" id="bWeb" href="https://local.nixle.com/tip/new-brunswick-police-department/" target="_blank" rel="noopener noreferrer">
+      <span class="ico">🌐</span>
+      <span>Tip anónimo por la web <span class="nivel n-alto">MÁS ANÓNIMO</span>
+        <small>Sin tu número de teléfono · copia el mensaje y lo pegas en el formulario · NO es para emergencias</small></span>
+    </a>
+    <p class="nota">Para que no vean ni tu IP: activa <b>Relay privado</b> o una VPN y no uses el Wi-Fi de tu casa (usa datos o Wi-Fi público).</p>
+
     <a class="btn verde" id="bTip" href="#">
       <span class="ico">🕶️</span>
-      <span>Tip anónimo por texto <span class="nivel n-alto">MÁS ANÓNIMO</span>
-        <small>Policía de New Brunswick (Nixle) · al 888777 · NO es para emergencias</small></span>
+      <span>Tip anónimo por texto <span class="nivel n-medio">ANÓNIMO</span>
+        <small>Al 888777 (Nixle) · la policía no ve tu número, Nixle y tu compañía sí</small></span>
     </a>
 
     <a class="btn azul" id="bNoEm" href="tel:%2A677327455200">
@@ -183,7 +190,8 @@
   <section>
     <h2>Para ser lo más anónimo posible</h2>
     <ul>
-      <li><b>Usa el tip por texto (verde).</b> Nixle no le pasa tu número a la policía.</li>
+      <li><b>Lo más anónimo es el tip por la web</b> con Relay privado o VPN y sin el Wi-Fi de tu casa: no usa tu número de teléfono.</li>
+      <li><b>El tip por texto</b> esconde tu número de la policía, pero Nixle y tu compañía de teléfono sí lo tienen.</li>
       <li><b>Borra el texto enviado</b> de tu app de mensajes después.</li>
       <li><b>*67 esconde tu número</b> en llamadas normales. <b>Con el 911 no funciona</b>: el 911 siempre ve tu número y tu ubicación aproximada (lo hace la ley, para mandar ayuda).</li>
       <li>En el 911 <b>no tienes que dar tu nombre</b> y no te convierte en testigo.</li>
@@ -281,6 +289,12 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && enviado && salio) { enviado = salio = false; limpiar(); abrirGuia(); }
 });
 $('bGuia').addEventListener('click', abrirGuia);
+
+// Tip web: copia el mensaje antes de abrir el formulario, para pegarlo allá
+$('bWeb').addEventListener('click', () => {
+  const m = $('msg').textContent;
+  if (navigator.clipboard) navigator.clipboard.writeText(m).then(() => aviso('Mensaje copiado: pégalo en el formulario')).catch(() => {});
+});
 $('bCerrarGuia').addEventListener('click', () => $('guia').classList.remove('si'));
 
 // Si el navegador intenta restaurar lo escrito al volver atrás, lo limpiamos
