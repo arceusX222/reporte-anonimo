@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Privacidad: esta página no puede conectarse a ningún servidor (sin internet, sin rastreo, sin fuentes externas) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d0f12">
+<!-- iPhone: se abre como app desde la pantalla de inicio -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Reporte">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icono.png">
+<title>Reporte Anónimo · New Brunswick, NJ</title>
+<style>
+  :root{
+    --bg:#0d0f12; --panel:#161a20; --line:#262c35; --txt:#e8ebef; --sub:#9aa3ae;
+    --rojo:#e5484d; --azul:#3e8ef7; --verde:#30a46c; --amarillo:#f5d90a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--txt);
+    font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:560px;margin:0 auto;
+    padding:calc(16px + env(safe-area-inset-top)) 16px calc(48px + env(safe-area-inset-bottom))}
+  header h1{font-size:22px;margin:8px 0 2px;letter-spacing:.2px}
+  header p{margin:0;color:var(--sub);font-size:14px}
+  .aviso{background:#2a1416;border:1px solid #5a2226;border-radius:12px;padding:12px 14px;margin:16px 0;font-size:15px}
+  .aviso b{color:#ff8a8e}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+  h2{font-size:15px;margin:0 0 10px;color:var(--sub);font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+  label{display:block;font-size:14px;color:var(--sub);margin:12px 0 6px}
+  input,textarea,select{width:100%;background:#0f1216;color:var(--txt);border:1px solid var(--line);
+    border-radius:10px;padding:12px;font:inherit}
+  textarea{min-height:72px;resize:vertical}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--azul);border-color:transparent}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--line);background:#0f1216;color:var(--txt);border-radius:999px;
+    padding:9px 13px;font:inherit;font-size:15px;cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--azul);border-color:var(--azul);color:#fff}
+  .fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  pre{white-space:pre-wrap;word-break:break-word;background:#0f1216;border:1px solid var(--line);
+    border-radius:10px;padding:12px;margin:0;font:14px/1.5 ui-monospace,Consolas,monospace;min-height:60px}
+  .nota{font-size:13px;color:var(--sub);margin:8px 0 0}
+  .btn{display:flex;align-items:center;gap:12px;width:100%;text-decoration:none;color:#fff;border:0;
+    border-radius:12px;padding:14px;margin:10px 0 0;font:inherit;cursor:pointer;text-align:left}
+  .btn span{display:block}
+  .btn small{display:block;opacity:.85;font-size:13px}
+  .btn .ico{font-size:24px;width:30px;text-align:center;flex:none}
+  .rojo{background:var(--rojo)} .azul{background:var(--azul)} .verde{background:var(--verde)}
+  .gris{background:#2b313a}
+  .nivel{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:middle}
+  .n-alto{background:#163a28;color:#6fe3a5} .n-medio{background:#3a3316;color:#f5d90a} .n-bajo{background:#3a1616;color:#ff8a8e}
+  ul{margin:6px 0 0;padding-left:20px} li{margin:4px 0}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;color:#000;
+    padding:10px 16px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.si{opacity:1}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>🛡️ Reporte Anónimo</h1>
+    <p>New Brunswick, NJ · No pide cuenta, no guarda nada, no se conecta a internet.</p>
+  </header>
+
+  <div class="aviso">
+    <b>¿Alguien corre peligro ahora mismo?</b> No llenes nada: llama al <b>911</b> ya.
+    Puedes decir <i>"I want to stay anonymous"</i> (quiero quedar anónimo).
+  </div>
+
+  <section>
+    <h2>1 · ¿Qué pasa?</h2>
+    <div class="chips" id="tipos">
+      <button class="chip" data-en="Person(s) with a knife">🔪 Navaja/cuchillo</button>
+      <button class="chip" data-en="Person(s) with a gun">🔫 Pistola</button>
+      <button class="chip" data-en="Fight in progress">👊 Pelea</button>
+      <button class="chip" data-en="Robbery / theft">💰 Robo</button>
+      <button class="chip" data-en="Suspicious activity">👀 Algo sospechoso</button>
+      <button class="chip" data-en="Drug activity">💊 Drogas</button>
+      <button class="chip" data-en="Reckless driving">🚗 Manejo peligroso</button>
+      <button class="chip" data-en="Vandalism">🧱 Vandalismo</button>
+    </div>
+    <label for="otro">Otra cosa (escríbelo en inglés si puedes)</label>
+    <input id="otro" placeholder="Ej: car break-in">
+  </section>
+
+  <section>
+    <h2>2 · ¿Dónde?</h2>
+    <label for="donde">Calle, esquina o lugar conocido</label>
+    <input id="donde" placeholder="Ej: George St &amp; Albany St, near the bus stop">
+    <p class="nota">Pon dónde está pasando, no dónde vives tú.</p>
+  </section>
+
+  <section>
+    <h2>3 · ¿Quiénes?</h2>
+    <div class="fila">
+      <div>
+        <label for="cuantos">¿Cuántos?</label>
+        <select id="cuantos">
+          <option value="">—</option>
+          <option value="1 person">1</option>
+          <option value="2 people">2</option>
+          <option value="3 people">3</option>
+          <option value="4-5 people">4–5</option>
+          <option value="a group of 6 or more">6 o más</option>
+        </select>
+      </div>
+      <div>
+        <label for="mueven">¿Se mueven?</label>
+        <select id="mueven">
+          <option value="">—</option>
+          <option value="staying in place">Se quedan ahí</option>
+          <option value="walking away">Caminando</option>
+          <option value="running">Corriendo</option>
+          <option value="in a car">En carro</option>
+          <option value="on bike/scooter">Bici/scooter</option>
+        </select>
+      </div>
+    </div>
+    <label for="hacia">¿Hacia dónde van?</label>
+    <input id="hacia" placeholder="Ej: north on George St">
+    <label for="ropa">¿Cómo se ven? (ropa, colores, carro, placa)</label>
+    <textarea id="ropa" placeholder="Ej: black hoodie, red cap, gray sedan"></textarea>
+    <label for="heridos">¿Hay heridos?</label>
+    <select id="heridos">
+      <option value="">No sé</option>
+      <option value="No one appears injured.">No</option>
+      <option value="SOMEONE IS INJURED - send medical help.">Sí, hay heridos</option>
+    </select>
+    <label for="extra">Algo más</label>
+    <textarea id="extra" placeholder="Opcional"></textarea>
+  </section>
+
+  <section>
+    <h2>4 · Tu mensaje (en inglés)</h2>
+    <pre id="msg"></pre>
+    <p class="nota">Va en inglés porque el texto al 911 de New Jersey solo acepta inglés.</p>
+  </section>
+
+  <section>
+    <h2>5 · Enviar</h2>
+
+    <a class="btn verde" id="bTip" href="#">
+      <span class="ico">🕶️</span>
+      <span>Tip anónimo por texto <span class="nivel n-alto">MÁS ANÓNIMO</span>
+        <small>Policía de New Brunswick (Nixle) · al 888777 · NO es para emergencias</small></span>
+    </a>
+
+    <a class="btn azul" id="bNoEm" href="tel:%2A677327455200">
+      <span class="ico">📞</span>
+      <span>Llamar sin mostrar tu número <span class="nivel n-medio">ANÓNIMO</span>
+        <small>No-emergencias 732-745-5200 con *67 · lee el mensaje de arriba</small></span>
+    </a>
+
+    <a class="btn rojo" id="b911sms" href="#">
+      <span class="ico">💬</span>
+      <span>Texto al 911 <span class="nivel n-bajo">VEN TU NÚMERO</span>
+        <small>Emergencia, si no puedes hablar · solo en inglés</small></span>
+    </a>
+
+    <a class="btn rojo" href="tel:911">
+      <span class="ico">🚨</span>
+      <span>Llamar al 911 <span class="nivel n-bajo">VEN TU NÚMERO</span>
+        <small>Lo más rápido si hay peligro. No tienes que dar tu nombre.</small></span>
+    </a>
+
+    <button class="btn gris" id="bCopiar"><span class="ico">📋</span><span>Copiar mensaje</span></button>
+    <button class="btn gris" id="bBorrar"><span class="ico">🧹</span><span>Borrar todo</span></button>
+  </section>
+
+  <section>
+    <h2>Para ser lo más anónimo posible</h2>
+    <ul>
+      <li><b>Usa el tip por texto (verde).</b> Nixle no le pasa tu número a la policía.</li>
+      <li><b>Borra el texto enviado</b> de tu app de mensajes después.</li>
+      <li><b>*67 esconde tu número</b> en llamadas normales. <b>Con el 911 no funciona</b>: el 911 siempre ve tu número y tu ubicación aproximada (lo hace la ley, para mandar ayuda).</li>
+      <li>En el 911 <b>no tienes que dar tu nombre</b> y no te convierte en testigo.</li>
+      <li><b>No te acerques ni grabes de cerca.</b> Aléjate primero y reporta después.</li>
+      <li>Esta página no guarda nada: al cerrarla o tocar "Borrar todo" desaparece.</li>
+    </ul>
+    <p class="nota">Ojo: North Brunswick es otro pueblo con su propia policía. Los números de esta página son de la policía de <b>New Brunswick</b> (25 Kirkpatrick St). Confírmalos de vez en cuando en nbpdnj.org, porque pueden cambiar.</p>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+// Todo pasa dentro del teléfono. Nada se guarda ni se envía hasta que tú tocas un botón.
+const $ = id => document.getElementById(id);
+const campos = ['otro','donde','cuantos','mueven','hacia','ropa','heridos','extra'];
+const chips = [...document.querySelectorAll('#tipos .chip')];
+
+chips.forEach(c => c.addEventListener('click', () => {
+  c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+  armar();
+}));
+campos.forEach(id => $(id).addEventListener('input', armar));
+
+function armarMensaje(){
+  const v = id => $(id).value.trim();
+  const tipos = chips.filter(c => c.getAttribute('aria-pressed') === 'true').map(c => c.dataset.en);
+  if (v('otro')) tipos.push(v('otro'));
+  const partes = [];
+  partes.push('ANONYMOUS REPORT: ' + (tipos.length ? tipos.join(', ') : 'incident') + '.');
+  if (v('donde')) partes.push('Location: ' + v('donde') + ', New Brunswick, NJ.');
+  let quien = [];
+  if (v('cuantos')) quien.push(v('cuantos'));
+  if (v('mueven')) quien.push(v('mueven'));
+  if (v('hacia')) quien.push('heading ' + v('hacia'));
+  if (quien.length) partes.push('Suspects: ' + quien.join(', ') + '.');
+  if (v('ropa')) partes.push('Description: ' + v('ropa') + '.');
+  if (v('heridos')) partes.push(v('heridos'));
+  if (v('extra')) partes.push('Notes: ' + v('extra'));
+  const ahora = new Date();
+  partes.push('Seen at ' + ahora.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}) + '.');
+  partes.push('I wish to remain anonymous.');
+  return partes.join(' ');
+}
+
+// sms:NUMERO?&body= funciona en iPhone y Android
+const sms = (num, txt) => 'sms:' + num + '?&body=' + encodeURIComponent(txt);
+
+function armar(){
+  const m = armarMensaje();
+  $('msg').textContent = m;
+  $('bTip').href = sms('888777', 'TIP NBPDNIXLE ' + m);
+  $('b911sms').href = sms('911', m);
+}
+
+function aviso(t){ const e = $('toast'); e.textContent = t; e.classList.add('si'); setTimeout(()=>e.classList.remove('si'), 1600); }
+
+$('bCopiar').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('msg').textContent); aviso('Copiado'); }
+  catch { const r = document.createRange(); r.selectNodeContents($('msg'));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r); aviso('Selecciónalo y cópialo'); }
+});
+
+$('bBorrar').addEventListener('click', () => {
+  campos.forEach(id => $(id).value = '');
+  chips.forEach(c => c.setAttribute('aria-pressed','false'));
+  armar(); window.scrollTo({top:0, behavior:'smooth'}); aviso('Borrado');
+});
+
+// Si el navegador intenta restaurar lo escrito al volver atrás, lo limpiamos
+window.addEventListener('pageshow', () => { campos.forEach(id => $(id).value = ''); armar(); });
+armar();
+</script>
+</body>
+</html>
