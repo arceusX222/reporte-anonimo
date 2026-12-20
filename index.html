@@ -55,6 +55,14 @@
   .nivel{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:middle}
   .n-alto{background:#163a28;color:#6fe3a5} .n-medio{background:#3a3316;color:#f5d90a} .n-bajo{background:#3a1616;color:#ff8a8e}
   ul{margin:6px 0 0;padding-left:20px} li{margin:4px 0}
+  .fondo{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center;z-index:9}
+  .fondo.si{display:flex}
+  .hoja{background:var(--panel);border:1px solid var(--line);border-radius:18px 18px 0 0;width:100%;max-width:560px;
+    max-height:88vh;overflow:auto;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+  .hoja h3{margin:0 0 4px;font-size:19px}
+  .paso{display:flex;gap:10px;align-items:flex-start;background:#0f1216;border:1px solid var(--line);
+    border-radius:10px;padding:10px 12px;margin:8px 0;font-size:15px}
+  .paso input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--verde)}
   .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;color:#000;
     padding:10px 16px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
   .toast.si{opacity:1}
@@ -182,10 +190,28 @@
       <li><b>No te acerques ni grabes de cerca.</b> Aléjate primero y reporta después.</li>
       <li>Esta página no guarda nada: al cerrarla o tocar "Borrar todo" desaparece.</li>
     </ul>
+    <button class="btn gris" id="bGuia"><span class="ico">🧽</span><span>Cómo borrar el rastro en mi iPhone</span></button>
     <p class="nota">Ojo: North Brunswick es otro pueblo con su propia policía. Los números de esta página son de la policía de <b>New Brunswick</b> (25 Kirkpatrick St). Confírmalos de vez en cuando en nbpdnj.org, porque pueden cambiar.</p>
   </section>
 </main>
 <div class="toast" id="toast"></div>
+
+<!-- Guía para borrar el rastro después de enviar -->
+<div class="fondo" id="guia" role="dialog" aria-modal="true" aria-labelledby="guiaTitulo">
+  <div class="hoja">
+    <h3 id="guiaTitulo">🧽 Borra el rastro en tu iPhone</h3>
+    <p class="nota" style="margin-top:0">La app ya borró lo que escribiste. Esto otro lo tienes que borrar tú, porque una página web no puede tocar tus mensajes ni tus llamadas.</p>
+
+    <label class="paso"><input type="checkbox"><span><b>Mensajes:</b> en la lista de chats, desliza el chat con <b>888777</b> o <b>911</b> a la izquierda y toca <b>Eliminar</b>.</span></label>
+    <label class="paso"><input type="checkbox"><span><b>Eliminados recientemente:</b> en Mensajes toca <b>Editar</b> (arriba) → <b>Mostrar eliminados recientemente</b> → <b>Eliminar todo</b>. Si no, el chat se queda guardado 30 días.</span></label>
+    <label class="paso"><input type="checkbox"><span><b>Llamadas:</b> app Teléfono → <b>Recientes</b> → desliza la llamada a la izquierda → <b>Eliminar</b>.</span></label>
+    <label class="paso"><input type="checkbox"><span><b>Safari:</b> si abriste la app desde Safari, ve a <b>Ajustes → Apps → Safari → Borrar historial y datos de sitios web</b>.</span></label>
+    <label class="paso"><input type="checkbox"><span><b>Respuestas:</b> si la policía o Nixle te contestan, no respondas con tu nombre. Borra esa respuesta también.</span></label>
+
+    <p class="nota"><b>Lo que nadie puede borrar:</b> tu compañía de teléfono guarda que mandaste un texto o hiciste una llamada (no siempre el contenido), y el 911 guarda tu número. Eso solo se puede pedir con una orden de un juez. Para un tip común, casi nunca pasa.</p>
+    <button class="btn verde" id="bCerrarGuia"><span class="ico">✅</span><span>Listo</span></button>
+  </div>
+</div>
 
 <script>
 // Todo pasa dentro del teléfono. Nada se guarda ni se envía hasta que tú tocas un botón.
@@ -243,6 +269,19 @@ $('bBorrar').addEventListener('click', () => {
   chips.forEach(c => c.setAttribute('aria-pressed','false'));
   armar(); window.scrollTo({top:0, behavior:'smooth'}); aviso('Borrado');
 });
+
+// Después de enviar: al volver a la app se borra todo y sale la guía para borrar el rastro
+function limpiar(){ campos.forEach(id => $(id).value = ''); chips.forEach(c => c.setAttribute('aria-pressed','false')); armar(); }
+function abrirGuia(){ document.querySelectorAll('#guia input').forEach(i => i.checked = false); $('guia').classList.add('si'); }
+// Solo cuenta si de verdad saliste a Mensajes o Teléfono (si cancelas, no se borra nada)
+let enviado = false, salio = false;
+document.querySelectorAll('a.btn').forEach(a => a.addEventListener('click', () => { enviado = true; salio = false; }));
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && enviado) salio = true;
+  if (document.visibilityState === 'visible' && enviado && salio) { enviado = salio = false; limpiar(); abrirGuia(); }
+});
+$('bGuia').addEventListener('click', abrirGuia);
+$('bCerrarGuia').addEventListener('click', () => $('guia').classList.remove('si'));
 
 // Si el navegador intenta restaurar lo escrito al volver atrás, lo limpiamos
 window.addEventListener('pageshow', () => { campos.forEach(id => $(id).value = ''); armar(); });
